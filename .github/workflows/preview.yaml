@@ -1,0 +1,57 @@
+# Publishes the open pull requests of r-jupyter's website at
+# https://r-jupyter.github.io/website-preview/. It looks for changes every 15
+# minutes, and builds only when there are some. To not wait, run it by hand.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+name: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.check.outputs.stale }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - id: check
+        run: python3 build.py check
+
+      - if: steps.check.outputs.stale == 'true' || github.event_name != 'schedule'
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - if: steps.check.outputs.stale == 'true' || github.event_name != 'schedule'
+        run: python3 build.py build
+
+      - if: steps.check.outputs.stale == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.stale == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
