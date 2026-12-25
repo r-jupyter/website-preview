@@ -1,5 +1,5 @@
 # Publishes the open pull requests of r-jupyter's website at
-# https://r-jupyter.github.io/website-preview/. It looks for changes every 15
+# https://paon.science/website-preview/. It looks for changes every 15
 # minutes, and builds only when there are some. To not wait, run it by hand.
 on:
   schedule:

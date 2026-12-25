@@ -2,10 +2,10 @@
 
 Previews of [r-jupyter's website](https://github.com/r-jupyter/r-jupyter.github.io),
 to read articles as they will look while we write them:
-<https://r-jupyter.github.io/website-preview/>.
+<https://paon.science/website-preview/>.
 
 Each open pull request of the website, drafts included, has its own at
-`https://r-jupyter.github.io/website-preview/pr-<number>/`. Pages say that they
+`https://paon.science/website-preview/pr-<number>/`. Pages say that they
 are drafts, and ask search engines not to list them. When a pull request is merged
 or closed, its preview goes away.
 
