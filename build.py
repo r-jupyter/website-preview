@@ -17,7 +17,7 @@ from pathlib import Path
 
 WEBSITE = "r-jupyter/r-jupyter.github.io"
 BASE = "/website-preview"
-URL = "https://r-jupyter.github.io" + BASE
+URL = "https://paon.science" + BASE
 SITE = Path("_site")
 WORK = Path("_work")
 
